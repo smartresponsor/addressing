@@ -32,11 +32,15 @@ final class AddressLifecyclePolicy
         $from = $this->normalize($from);
         $to = $this->normalize($to);
 
+        if (!isset(self::TRANSITIONS[$from])) {
+            return false;
+        }
+
         if ($from === $to) {
             return true;
         }
 
-        return \in_array($to, self::TRANSITIONS[$from] ?? [], true);
+        return \in_array($to, self::TRANSITIONS[$from], true);
     }
 
     /**
